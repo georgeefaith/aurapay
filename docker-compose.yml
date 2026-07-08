@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - HORIZON_URL=https://horizon-testnet.stellar.org
+      - SOROBAN_RPC_URL=https://soroban-testnet.stellar.org
+      - STELLAR_NETWORK_PASSPHRASE=Test SDF Network ; September 2015
+      - VACCINATIONS_CONTRACT_ID=CCERTIVAXCONTRACTIDSTELLARTESTNET999999
+      - ADMIN_SECRET_KEY=SDUMMYSECRETKEYWITH56CHARACTERSFORMOCKINGPURPOSESONLY1
+      - ADMIN_PUBLIC_KEY=GBADMINPUBLICKEYSTELLARTESTNET9999999999999999
+      - SEP10_SERVER_KEY=SDUMMYSECRETKEYWITH56CHARACTERSFORMOCKINGPURPOSESONLY2
+      - ISSUER_SECRET_KEY=SDUMMYSECRETKEYWITH56CHARACTERSFORMOCKINGPURPOSESONLY3
+      - JWT_SECRET=supersecretjwtkeyforcertivax12345
+      - RATE_LIMIT_SEP10=10
+      - RATE_LIMIT_VERIFY=60
+      - AUDIT_LOG_PATH=./audit.log
+    networks:
+      - certivax-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_BACKEND_URL=http://localhost:4000
+    depends_on:
+      - backend
+    networks:
+      - certivax-net
+
+  python-service:
+    build: ./python-service
+    ports:
+      - "8001:8001"
+    environment:
+      - BACKEND_URL=http://backend:4000
+      - ANOMALY_THRESHOLD=50
+      - ANOMALY_SCHEDULE_MINUTES=15
+    depends_on:
+      - backend
+    networks:
+      - certivax-net
+
+networks:
+  certivax-net:
+    driver: bridge

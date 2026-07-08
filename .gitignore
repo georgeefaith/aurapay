@@ -1,0 +1,22 @@
+# Dependency directories
+node_modules/
+target/
+__pycache__/
+.pytest_cache/
+.eslintcache
+
+# Env/Secret Files
+.env
+.env.local
+.env.production
+*.log
+audit.log
+
+# Build outputs
+dist/
+build/
+*.wasm
+
+# OS files
+.DS_Store
+Thumbs.db
