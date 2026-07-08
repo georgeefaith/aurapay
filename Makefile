@@ -11,6 +11,6 @@ clean:
 
 deploy: build
 	soroban contract deploy \
-		--wasm target/wasm32-unknown-unknown/release/certivax_contract.wasm \
+		--wasm target/wasm32-unknown-unknown/release/aurapay_contract.wasm \
 		--source admin \
 		--network testnet
